@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.7
+
+- Die Einstellungen haben auf Englisch wieder übersetzte Namen und Erklärungen. Falsche
+  Anführungszeichen in der Übersetzungsdatei hatten das verhindert.
+
 ## 1.3.6
 
 - Die Haustür löst frühestens nach 12 Sekunden erneut aus (bisher 4). Ein Knopfdrücker an der

@@ -25,7 +25,7 @@ configuration:
     description: For /admin, at least 12 characters. Changing it signs out all admin sessions.
   door_house:
     name: Front door – entity
-    description: "off" hides the door. "mock" simulates it. Otherwise a lock.*, switch.*, button.* or script.*, e.g. switch.front_door.
+    description: “off” hides the door. “mock” simulates it. Otherwise a lock.*, switch.*, button.* or script.*, e.g. switch.front_door.
   door_house_name:
     name: Front door – label
     description: Shown on the buttons and in the guest message. Empty keeps the default Haustür.
@@ -40,7 +40,7 @@ configuration:
     description: Optional, sensor.* in percent or binary_sensor.* (on = low).
   door_apartment:
     name: Apartment door – entity
-    description: "off" hides the door. "mock" simulates it. Otherwise a lock.*, switch.*, button.* or script.*, e.g. lock.apartment_door.
+    description: “off” hides the door. “mock” simulates it. Otherwise a lock.*, switch.*, button.* or script.*, e.g. lock.apartment_door.
   door_apartment_name:
     name: Apartment door – label
     description: Shown on the buttons and in the guest message. Empty keeps the default Wohnungstür.
