@@ -41,6 +41,8 @@ const de = {
   opening: "Tür wird geöffnet …",
   openedBuzzer: (name: string) => `Summer ausgelöst – bitte jetzt ${name} aufdrücken.`,
   openedLatch: (name: string) => `${name} ist offen.`,
+  justTriggered: (name: string) =>
+    `${name}: gerade erst ausgelöst. Falls noch zu ist, tippen Sie bitte in ein paar Sekunden noch einmal.`,
   unlocked: (name: string) => `${name} ist aufgesperrt – einfach die Klinke drücken.`,
   geoDenied:
     "Ohne Ihren Standort können wir die Tür leider nicht öffnen. Bitte erlauben Sie den Standortzugriff in den Browser-Einstellungen und laden Sie die Seite neu.",
@@ -86,6 +88,7 @@ const en: typeof de = {
   opening: "Opening door …",
   openedBuzzer: (name) => `Buzzer released – please push ${name} open now.`,
   openedLatch: (name) => `${name} is open.`,
+  justTriggered: (name) => `${name}: triggered just now. If it is still closed, please tap again in a few seconds.`,
   unlocked: (name) => `${name} is unlocked – just press the handle.`,
   geoDenied:
     "We cannot open the door without your location. Please allow location access in your browser settings and reload the page.",

@@ -100,6 +100,21 @@ test("double taps within the cooldown trigger the door only once", async () => {
   assert.equal(s.store.recentLog(10).filter((e) => e.success).length, 1);
 });
 
+test("a second tap within the cooldown says so instead of claiming success, the house door waits longer", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.now() });
+  const s = setup();
+  const stay = s.addStay();
+  await s.loginGuest(stay);
+  const tap = async (door: string) => ((await (await s.door(stay.token, { door, ...nearby })).json()) as { message: string }).message;
+  for (const door of ["house", "apartment"]) assert.doesNotMatch(await tap(door), /just now/);
+  t.mock.timers.tick(5_000);
+  assert.match(await tap("house"), /just now/);
+  assert.doesNotMatch(await tap("apartment"), /just now/);
+  t.mock.timers.tick(7_000);
+  assert.doesNotMatch(await tap("house"), /just now/);
+  assert.equal(s.store.recentLog(10).length, 4);
+});
+
 test("the door endpoint only accepts JSON, so a plain HTML form can't trigger it", async () => {
   const s = setup();
   const stay = s.addStay();

@@ -19,7 +19,8 @@ import { adminPage, doorsPage, guestMessagePage, loginPage, logPage, pinPage } f
 
 const MAX_PIN_ATTEMPTS = 5;
 const PIN_LOCK_MS = 15 * 60_000;
-const DOOR_COOLDOWN_MS = 4_000;
+/** A button pusher on the house intercom (e.g. SwitchBot Bot) refuses a second press for about ten seconds. */
+const DOOR_COOLDOWN_MS: Record<Door, number> = { house: 12_000, apartment: 4_000 };
 const LOGIN_FAILURE_DELAY_MS = 1_000;
 const SESSION_COOKIE = "go_session";
 const ADMIN_COOKIE = "go_admin";
@@ -260,7 +261,9 @@ export function createApp(cfg: Config, store: Store, doors: Doors, notifier: Pic
     // Guests tend to double-tap; re-triggering the buzzer or latch within seconds is pointless.
     // The opening is claimed before the door is triggered, so parallel requests can't both get through.
     const previous = store.getStay(stay.token)?.last_open[door] ?? null;
-    if (!store.claimOpen(stay.token, door, Date.now(), DOOR_COOLDOWN_MS)) return c.json({ ok: true, message: success });
+    if (!store.claimOpen(stay.token, door, Date.now(), DOOR_COOLDOWN_MS[door])) {
+      return c.json({ ok: true, message: t.justTriggered(name) });
+    }
 
     const result = await doors.operate(door, action);
     store.logAccess({ ...log, success: result.ok, detail: result.detail, distance_m });

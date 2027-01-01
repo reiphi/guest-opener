@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.6
+
+- Die Haustür löst frühestens nach 12 Sekunden erneut aus (bisher 4). Ein Knopfdrücker an der
+  Sprechanlage, z. B. der SwitchBot Bot, nimmt einen zweiten Druck vorher oft nicht an.
+- Wer in dieser Zeit noch einmal tippt, liest jetzt, dass die Tür gerade erst ausgelöst wurde.
+  Bisher stand dort „Summer ausgelöst“, obwohl nichts passierte. Das gilt auch für die
+  Wohnungstür, dort bleibt es bei 4 Sekunden.
+
 ## 1.3.5
 
 - Neue Optionen `door_house_name_en` und `door_apartment_name_en`: englische Türbezeichnungen für
